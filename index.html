@@ -282,7 +282,7 @@
             <div class="bg-white rounded-xl border border-slate-200 shadow-2xl p-2.5 space-y-1.5">
               <a href="#partner-intro" class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-blue-50 transition">
                 <div class="w-11 h-11 rounded-lg bg-slate-900 overflow-hidden shrink-0">
-                  <img src="./assets/images/tech-pi6-lidar.jpg" alt="R&D" class="w-full h-full object-cover" />
+                  <img src="./assets/images/clean/tech-pi6-lidar.jpg" data-media-src="./assets/images/tech-pi6-lidar.jpg" alt="R&D" class="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p class="text-[13px] font-bold text-slate-900" data-i18n="dd_care_title">AEROSTEP Care &amp; R&amp;D
@@ -303,7 +303,7 @@
               <a href="#partner-intro/network"
                 class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-blue-50 transition">
                 <div class="w-11 h-11 rounded-lg bg-slate-100 overflow-hidden shrink-0">
-                  <img src="./assets/images/case-pi-portable.jpg" alt="Service" class="w-full h-full object-cover" />
+                  <img src="./assets/images/clean/case-pi-portable.jpg" data-media-src="./assets/images/case-pi-portable.jpg" alt="Service" class="w-full h-full object-cover" />
                 </div>
                 <div>
                   <p class="text-[13px] font-bold text-slate-900" data-i18n="dd_net_title">전국 체험 · A/S 인프라</p>
@@ -779,7 +779,7 @@
           <div class="lg:col-span-5 reveal opacity-0 translate-y-10 transition-all duration-1000 ease-out">
             <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl shadow-slate-200/70 p-4">
               <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100">
-                <img src="./assets/images/prod-h1-pro.jpg" alt="ATA TECH × KQ (VICX) Ant-H1 Pro 실착용"
+                <img src="./assets/images/clean/prod-h1-pro.jpg" data-media-src="./assets/images/prod-h1-pro.jpg" alt="ATA TECH × KQ (VICX) Ant-H1 Pro 실착용"
                   class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
                 <div class="absolute bottom-4 left-4 right-4 text-white">
@@ -1191,7 +1191,7 @@
             <!-- Right Dynamic Layer Preview -->
             <div class="lg:col-span-6 space-y-5">
               <div class="rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 aspect-[16/9]">
-                <img id="hw-detail-img" src="./assets/images/tech-pi-frontdrive.jpg" alt="AEROSTEP 하드웨어 아키텍처 상세"
+                <img id="hw-detail-img" src="./assets/images/clean/tech-pi-frontdrive.jpg" alt="AEROSTEP 하드웨어 아키텍처 상세"
                   class="w-full h-full object-cover" />
               </div>
               <div class="space-y-2">
@@ -2279,6 +2279,214 @@
       const t = (key) => (translations[currentLang]?.[key] ?? translations.KR[key] ?? '');
       const pick = (v) => (v && typeof v === 'object' && 'KR' in v ? (v[currentLang] || v.KR) : v);
 
+      // Multilingual Media Resolver: serves clean text-free photography for KR/JP, English sheets or clean photos for EN, and CN visuals for CN
+      const CLEAN_MEDIA_MAP = {
+        './assets/images/prod-h1-pro.jpg': { clean: './assets/images/clean/prod-h1-pro.jpg', en: './assets/images/clean/prod-h1-pro.jpg', cn: './assets/images/prod-h1-pro.jpg' },
+        './assets/images/prod-h1-dark.jpg': { clean: './assets/images/clean/prod-h1-dark.jpg', en: './assets/images/clean/prod-h1-dark.jpg', cn: './assets/images/prod-h1-dark.jpg' },
+        './assets/images/life-h1-walk.jpg': { clean: './assets/images/clean/life-h1-walk.jpg', en: './assets/images/clean/life-h1-walk.jpg', cn: './assets/images/life-h1-walk.jpg' },
+        './assets/images/tech-h1-carbon.jpg': { clean: './assets/images/clean/prod-h1-dark.jpg', en: './assets/images/clean/prod-h1-dark.jpg', cn: './assets/images/tech-h1-carbon.jpg' },
+        './assets/images/tech-h1-comfort.jpg': { clean: './assets/images/clean/tech-h1-comfort.jpg', en: './assets/images/clean/tech-h1-comfort.jpg', cn: './assets/images/tech-h1-comfort.jpg' },
+        './assets/images/award-h1-ageawards.jpg': { clean: './assets/images/clean/award-h1-ageawards.jpg', en: './assets/images/clean/award-h1-ageawards.jpg', cn: './assets/images/award-h1-ageawards.jpg' },
+        './assets/images/cert-kq-official.jpg': { clean: './assets/images/clean/cert-kq-official.jpg', en: './assets/images/clean/cert-kq-official.jpg', cn: './assets/images/cert-kq-official.jpg' },
+        './assets/images/prod-pi6-hero.jpg': { clean: './assets/images/clean/prod-pi6-hero.jpg', en: './assets/images/clean/prod-pi6-hero.jpg', cn: './assets/images/prod-pi6-hero.jpg' },
+        './assets/images/prod-pi6-fold.jpg': { clean: './assets/images/clean/prod-pi6-fold.jpg', en: './assets/images/clean/prod-pi6-fold.jpg', cn: './assets/images/prod-pi6-fold.jpg' },
+        './assets/images/tech-pi6-lidar.jpg': { clean: './assets/images/clean/tech-pi6-lidar.jpg', en: './assets/images/clean/tech-pi6-lidar.jpg', cn: './assets/images/tech-pi6-lidar.jpg' },
+        './assets/images/award-pi6-ces-ifa.jpg': { clean: './assets/images/clean/award-pi6-ces-ifa.jpg', en: './assets/images/clean/award-pi6-ces-ifa.jpg', cn: './assets/images/award-pi6-ces-ifa.jpg' },
+        './assets/images/prod-pi-plus.jpg': { clean: './assets/images/clean/prod-pi-plus.jpg', en: './assets/images/clean/prod-pi-plus.jpg', cn: './assets/images/prod-pi-plus.jpg' },
+        './assets/images/cat-pi-series.jpg': { clean: './assets/images/clean/cat-pi-series.jpg', en: './assets/images/cat-pi-series.jpg', cn: './assets/images/clean/cat-pi-series.jpg' },
+        './assets/images/tech-pi-frontdrive.jpg': { clean: './assets/images/clean/tech-pi-frontdrive.jpg', en: './assets/images/clean/tech-pi-frontdrive.jpg', cn: './assets/images/tech-pi-frontdrive.jpg' },
+        './assets/images/life-pi-elbrus.jpg': { clean: './assets/images/clean/life-pi-elbrus.jpg', en: './assets/images/clean/life-pi-elbrus.jpg', cn: './assets/images/life-pi-elbrus.jpg' },
+        './assets/images/case-pi-portable.jpg': { clean: './assets/images/clean/case-pi-portable.jpg', en: './assets/images/clean/case-pi-portable.jpg', cn: './assets/images/case-pi-portable.jpg' },
+        './assets/images/senior-before-after.jpg': { clean: './assets/images/clean/life-h1-walk.jpg', en: './assets/images/clean/life-h1-walk.jpg', cn: './assets/images/senior-before-after.jpg' },
+        './assets/images/prod-ant-c1-pro.jpg': { clean: './assets/images/clean/prod-ant-c1-pro.jpg', en: './assets/images/prod-ant-c1-pro.jpg', cn: './assets/images/clean/prod-ant-c1-pro.jpg' },
+        './assets/images/prod-q20.jpg': { clean: './assets/images/clean/prod-q20.jpg', en: './assets/images/prod-q20.jpg', cn: './assets/images/clean/prod-q20.jpg' },
+        './assets/images/prod-y20.jpg': { clean: './assets/images/clean/prod-y20.jpg', en: './assets/images/prod-y20.jpg', cn: './assets/images/clean/prod-y20.jpg' },
+        './assets/images/prod-ant-wa1.jpg': { clean: './assets/images/clean/prod-ant-wa1.jpg', en: './assets/images/prod-ant-wa1.jpg', cn: './assets/images/clean/prod-ant-wa1.jpg' },
+        './assets/images/prod-a10.jpg': { clean: './assets/images/clean/prod-a10.jpg', en: './assets/images/prod-a10.jpg', cn: './assets/images/clean/prod-a10.jpg' },
+        './assets/images/prod-ant-p1.jpg': { clean: './assets/images/clean/prod-ant-p1.jpg', en: './assets/images/prod-ant-p1.jpg', cn: './assets/images/clean/prod-ant-p1.jpg' },
+        './assets/images/prod-beetle-l1.jpg': { clean: './assets/images/clean/prod-beetle-l1.jpg', en: './assets/images/prod-beetle-l1.jpg', cn: './assets/images/clean/prod-beetle-l1.jpg' },
+        './assets/images/prod-ant-c1-e.jpg': { clean: './assets/images/clean/prod-ant-c1-e.jpg', en: './assets/images/prod-ant-c1-e.jpg', cn: './assets/images/clean/prod-ant-c1-e.jpg' }
+      };
+
+      const mediaUrl = (src) => {
+        if (!src || typeof src !== 'string') return '';
+        const entry = CLEAN_MEDIA_MAP[src];
+        if (!entry) return src;
+        if (currentLang === 'CN') return entry.cn;
+        if (currentLang === 'EN') return entry.en;
+        return entry.clean; // KR & JP: 100% clean text-free studio/lifestyle photography
+      };
+
+      // Synchronized Multilingual Timed Video Captions (masks burned-in CN subtitles for KR/EN/JP)
+      const VIDEO_CAPTIONS = {
+        '590d54058a982de10dbba364f08dffdb.mp4': {
+          KR: [
+            [0, 6, 'π Plus — 혁신적 전면 단일구동 스포츠 외골격, 측면 간섭 ZERO'],
+            [6, 13, '15Nm / 500W AI 보조 출력 · 체감 하중 12kg 경감 · 산소소모 30% 절감'],
+            [13, 22, '듀얼 100Wh 배터리 핫스왑 & 에너지 회수 — 최대 25km / 8시간 연속 주행'],
+            [22, 999, '걷기 · 러닝 · 등산 · 사이클링까지 — ATA TECH × KQ (VICX) π 시리즈']
+          ],
+          EN: [
+            [0, 6, 'π Plus — Innovative Front Single-Drive Sports Exoskeleton, Zero Side Bulk'],
+            [6, 13, '15Nm / 500W AI Assist · 12kg Equivalent Weight Reduction · -30% O2 Cost'],
+            [13, 22, 'Dual 100Wh Hot-Swap Batteries & Energy Recovery — Up to 25km / 8h Range'],
+            [22, 999, 'Walk, Run, Hike & Cycle Freely — ATA TECH × KQ (VICX) π Series']
+          ],
+          CN: [
+            [0, 999, 'π Plus 创新前置单动力运动外骨骼 · 15Nm / 25km 双电热插拔']
+          ],
+          JP: [
+            [0, 6, 'π Plus — 革新的な前面単駆動スポーツ外骨格・側面干渉ゼロ'],
+            [6, 13, '15Nm / 500W AIアシスト・12kg相当の負荷軽減・酸素消費30%削減'],
+            [13, 22, '100Whデュアル電池ホットスワップ＆回生 — 最長25km / 8時間稼働'],
+            [22, 999, '歩く・走る・登山・自転車まで自在に — ATA TECH × KQ (VICX)']
+          ]
+        },
+        '79691abfb38d004502c6cbcb32593e61.mp4': {
+          KR: [
+            [0, 7, 'Ant-H1 Pro — 부모님의 독립적인 외출과 걸음의 존엄을 지키는 AI 외골격'],
+            [7, 15, '한 뼘 미만 소보폭·단측 끌기·동결보행까지 정확히 감지하는 특허 AI'],
+            [15, 25, '4개 물리 버튼 + 실시간 음성 안내 · Cycle-X 통기성 서스펜션 허리패드'],
+            [25, 999, '보행 힘 30~50% 절감 · 자석 쾌속 배터리 — ATA TECH × KQ Ant-H1 Pro']
+          ],
+          EN: [
+            [0, 7, 'Ant-H1 Pro — Restoring Independent Outdoor Mobility & Dignity for Seniors'],
+            [7, 15, 'Patented Small-Step, Shuffling & Freezing-Gait AI with Zero Miss-Triggers'],
+            [15, 25, '4 Tactile Buttons + Real-Time Voice Prompts · Cycle-X Breathable Waist Belt'],
+            [25, 999, '30–50% Less Walking Effort · Magnetic Quick-Swap Battery — Ant-H1 Pro']
+          ],
+          CN: [
+            [0, 999, 'Ant-H1 Pro 专为长辈打造的智能助行外骨骼 · 专利小步态AI']
+          ],
+          JP: [
+            [0, 7, 'Ant-H1 Pro — ご両親の自立した外出と歩く喜びを守るAI外骨格'],
+            [7, 15, '小刻み歩行・片側すり足・すくみ足まで確実に捉える特許AI搭載'],
+            [15, 25, '4つの物理ボタン＋リアルタイム音声案内・Cycle-X通気腰パッド'],
+            [25, 999, '歩行負担30〜50%軽減・磁気クイック電池 — ATA TECH × KQ']
+          ]
+        },
+        'ef9a1d8a631a1c8989680c5630233486.mp4': {
+          KR: [
+            [0, 8, '[사용 전 vs 사용 후 비교] 소보폭·불안정 보행 어르신의 실제 보행 변화'],
+            [8, 18, 'Ant-H1 Pro 착용 후 다리 들기 90%+ 개선 · 안정적이고 균형 잡힌 보폭'],
+            [18, 999, '좌/우 독립 보조 6모드 지원 · 무릎 압력 15%+ 완화 — ATA TECH × KQ']
+          ],
+          EN: [
+            [0, 8, '[Before vs. After Test] Real-World Mobility Improvement for Senior Gait'],
+            [8, 18, '90%+ Improved Leg Lift & Balanced Stride Stability with Ant-H1 Pro'],
+            [18, 999, '6 Modes Including Independent L/R Assist · -15% Knee Load — ATA TECH × KQ']
+          ],
+          CN: [
+            [0, 999, 'Ant-H1 Pro 使用前后步态改善真实对比 · 抬腿迈步改善90%+']
+          ],
+          JP: [
+            [0, 8, '【使用前 vs 使用後比較】小刻み歩行シニアのリアルな歩行改善実証'],
+            [8, 18, 'Ant-H1 Pro装着後、脚上げ90%以上改善・安定した自然な歩幅を実現'],
+            [18, 999, '左右独立アシスト含む6モード搭載・膝負担15%以上軽減 — ATA TECH × KQ']
+          ]
+        },
+        '38946b6a2515193e889df25680aef1e3.mp4': {
+          KR: [
+            [0, 7, 'π6 — 세계 최초 물병 크기(27×9×9cm) 포켓급 3D AI 외골격'],
+            [7, 15, '기존 대비 1/9 부피 접이식 · 본체 1.2kg · 3초 퀵클릭 모듈러 착용'],
+            [15, 24, 'ams OSRAM 라이다 + HD 카메라로 9종 지형·6종 동작(48시나리오) 사전 인지'],
+            [24, 999, 'IFA 2026 2관왕 · CES 2026 TWICE Picks 수상 — ATA TECH × KQ π6']
+          ],
+          EN: [
+            [0, 7, 'π6 — World’s First Water-Bottle-Sized (27×9×9cm) Pocket 3D AI Exoskeleton'],
+            [7, 15, '1/9 Conventional Volume · 1.2kg Main Unit · 3-Second Quick-Click Donning'],
+            [15, 24, 'ams OSRAM LiDAR + HD Camera Predicts 9 Terrains & 6 Motions (48 Scenarios)'],
+            [24, 999, '2x IFA Innovation Award 2026 & CES 2026 TWICE Picks Winner — π6']
+          ],
+          CN: [
+            [0, 999, 'π6 全球首款水杯级折叠3D AI外骨骼 · 27×9×9cm · 48场景主动预判']
+          ],
+          JP: [
+            [0, 7, 'π6 — 世界初・水筒サイズ（27×9×9cm）ポケット3D AI外骨格'],
+            [7, 15, '従来比1/9体積折りたたみ・本体1.2kg・3秒クイック装着'],
+            [15, 24, 'ams OSRAM LiDAR＋HDカメラで9地形×6動作（48シナリオ）を先読み'],
+            [24, 999, 'IFA 2026(2冠)・CES 2026 TWICE Picks受賞 — ATA TECH × KQ π6']
+          ]
+        },
+        'b075d645c559ee7d79fcddd72bb2e0ae.mp4': {
+          KR: [
+            [0, 8, '계단 · 경사로 · 일상 및 현장 작업에서의 밀리초 단위 AI 의도 인식'],
+            [8, 18, '차량용급 자체개발 모터의 부드럽고 안정적인 토크 출력 시연'],
+            [18, 999, '시니어 보행부터 산업 요추·상지 보조까지 — ATA TECH × KQ 라인업']
+          ],
+          EN: [
+            [0, 8, 'Millisecond AI Intention Sensing Across Stairs, Slopes & Daily Work'],
+            [8, 18, 'Smooth, Stable Torque Output from Automotive-Grade In-House Actuators'],
+            [18, 999, 'From Senior Mobility to Industrial Logistics — ATA TECH × KQ Lineup']
+          ],
+          CN: [
+            [0, 999, '多场景实景验证 · 毫秒级AI意图识别与车规级电机平稳助力']
+          ],
+          JP: [
+            [0, 8, '階段・坂道・日常現場でのミリ秒単位AI歩行意図認識'],
+            [8, 18, '自社開発車載級モーターによる滑らかで安定したトルク出力実演'],
+            [18, 999, 'シニア歩行から産業現場支援まで — ATA TECH × KQ ラインナップ']
+          ]
+        },
+        'd042b95de54e138b1e41dbbf90bcb84d.mp4': {
+          KR: [
+            [0, 9, '험로 · 장거리 등산 및 고하중 아웃도어 실전 주행 테스트'],
+            [9, 19, '고관절 굴곡 모멘트 40% 절감 · 체력 및 산소소모량 30% 이상 절감'],
+            [19, 999, '유럽 최고봉 엘브루스 등정 검증 · -10~45℃ 전천후 운용 — ATA TECH × KQ']
+          ],
+          EN: [
+            [0, 9, 'Long-Distance Mountain Trail & Heavy-Load Outdoor Endurance Test'],
+            [9, 19, '-40% Hip Flexion Torque · >30% Lower Energy & Oxygen Consumption'],
+            [19, 999, 'Mt. Elbrus Summit Proven · -10°C to 45°C All-Weather — ATA TECH × KQ']
+          ],
+          CN: [
+            [0, 999, '长距离山地与高负重户外实战 · 髋关节省力40% · 耗氧降低30%']
+          ],
+          JP: [
+            [0, 9, '山岳トレイル・長距離登山および高負荷アウトドア実走テスト'],
+            [9, 19, '股関節屈曲モーメント40%削減・体力および酸素消費30%以上軽減'],
+            [19, 999, 'エルブルス山登頂実証・-10〜45℃全天候対応 — ATA TECH × KQ']
+          ]
+        }
+      };
+
+      const CAPTION_BADGE = {
+        KR: 'KR 한국어 자막 ON',
+        EN: 'EN Captions ON',
+        CN: 'CN 原声中文',
+        JP: 'JP 日本語字幕 ON'
+      };
+
+      function getVideoCaptionText(src, sec) {
+        const key = Object.keys(VIDEO_CAPTIONS).find((k) => (src || '').includes(k));
+        if (!key) return '';
+        const list = VIDEO_CAPTIONS[key][currentLang] || VIDEO_CAPTIONS[key].KR;
+        const found = list.find(([a, b]) => sec >= a && sec < b) || list[0];
+        return found ? found[2] : '';
+      }
+
+      function attachLocalizedVideoCaptions(videoEl, overlayEl, badgeEl) {
+        if (!videoEl || !overlayEl) return;
+        const update = () => {
+          const src = videoEl.currentSrc || videoEl.querySelector('source')?.getAttribute('src') || videoEl.getAttribute('src') || '';
+          const txt = getVideoCaptionText(src, videoEl.currentTime || 0);
+          const isCN = currentLang === 'CN';
+          if (badgeEl) badgeEl.textContent = CAPTION_BADGE[currentLang] || CAPTION_BADGE.KR;
+          const textNode = overlayEl.querySelector('.cap-text');
+          if (textNode) textNode.textContent = txt;
+          // Mask burned-in CN subtitles cleanly on KR / EN / JP
+          overlayEl.classList.toggle('hidden', !txt || (isCN && !overlayEl.dataset.forceShow));
+        };
+        if (videoEl._capHandler) {
+          videoEl.removeEventListener('timeupdate', videoEl._capHandler);
+          videoEl.removeEventListener('loadeddata', videoEl._capHandler);
+        }
+        videoEl._capHandler = update;
+        videoEl.addEventListener('timeupdate', update);
+        videoEl.addEventListener('loadeddata', update);
+        update();
+      }
+
       // 1. Hardware Interactive Explorer Data (Home Section 5)
       const hwData = [
         {
@@ -2928,7 +3136,7 @@
         if (hwTag) hwTag.textContent = item.tag;
         if (hwTitle) hwTitle.textContent = pick(item.title);
         if (hwDesc) hwDesc.textContent = pick(item.desc);
-        if (hwImg) hwImg.src = item.img;
+        if (hwImg) hwImg.src = mediaUrl(item.img);
       }
 
       if (toggleExplodeBtn && stackContainer) {
@@ -4218,7 +4426,7 @@
                       </div>` : ''}
                     <a href="#product/${item.id}" class="flex-1 flex flex-col">
                       <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
-                        <img src="${item.img}" alt="${esc(pick(item.title))}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                        <img src="${mediaUrl(item.img)}" alt="${esc(pick(item.title))}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-[10px] font-bold">${esc(pick(item.cat))}</span>
                       </div>
                       <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
@@ -4311,7 +4519,7 @@
               </div>
 
               <div class="rounded-3xl overflow-hidden bg-slate-100 border border-slate-200 shadow-lg max-h-[520px]">
-                <img src="${item.img}" alt="${titleTxt}" class="w-full h-full max-h-[520px] object-cover" />
+                <img src="${mediaUrl(item.img)}" alt="${titleTxt}" class="w-full h-full max-h-[520px] object-cover" />
               </div>
 
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-2">
@@ -4345,10 +4553,14 @@
                       <h2 class="text-lg font-extrabold">${t('prod_video_title')}</h2>
                       <span class="px-3 py-1 rounded-full bg-blue-600/30 text-blue-300 text-xs font-bold">${t('prod_video_badge')}</span>
                     </div>
-                    <div class="rounded-xl overflow-hidden bg-black aspect-video border border-slate-800">
-                      <video id="product-detail-video" controls muted playsinline preload="${item.video && item.video.includes('590d54058a982de10dbba364f08dffdb.mp4') ? 'auto' : 'metadata'}" poster="${item.poster}" class="w-full h-full object-cover">
+                    <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-slate-800">
+                      <span id="prod-vid-cap-badge" class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-slate-900/85 border border-white/15 text-[11px] font-bold text-sky-300 backdrop-blur-xs pointer-events-none"></span>
+                      <video id="product-detail-video" controls muted playsinline preload="${item.video && item.video.includes('590d54058a982de10dbba364f08dffdb.mp4') ? 'auto' : 'metadata'}" poster="${mediaUrl(item.poster)}" class="w-full h-full object-cover">
                         <source src="${item.video}" type="video/mp4" />
                       </video>
+                      <div id="prod-vid-cap-overlay" class="pointer-events-none absolute inset-x-0 bottom-11 z-10 px-4 py-3 bg-gradient-to-t from-black/95 via-black/85 to-transparent text-center">
+                        <p class="cap-text text-xs sm:text-sm font-bold text-white drop-shadow"></p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -4392,7 +4604,7 @@
           const isActive = s.id === item.id;
           return `
                     <a href="#product/${s.id}" class="rounded-2xl p-3 bg-white border ${isActive ? 'border-2 border-blue-600 shadow-md' : 'border-slate-200 hover:border-blue-400'} transition flex items-center gap-3">
-                      <img src="${s.img}" alt="${pick(s.title)}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0" />
+                      <img src="${mediaUrl(s.img)}" alt="${pick(s.title)}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0" />
                       <div class="min-w-0">
                         <p class="text-[10px] font-bold ${isActive ? 'text-blue-600' : 'text-slate-400'}">${isActive ? t('prod_selected') : pick(s.cat)}</p>
                         <p class="text-xs font-extrabold text-slate-900 truncate">${pick(s.title)}</p>
@@ -4411,6 +4623,11 @@
         if (typeof attachCleanVideoSkip === 'function') {
           attachCleanVideoSkip(document.getElementById('product-detail-video'));
         }
+        attachLocalizedVideoCaptions(
+          document.getElementById('product-detail-video'),
+          document.getElementById('prod-vid-cap-overlay'),
+          document.getElementById('prod-vid-cap-badge')
+        );
       }
 
       // Subpage #specialist-architecture & #specialist-assist
@@ -4418,7 +4635,7 @@
         const isArch = type === 'architecture';
         const title = isArch ? t('sp_arch_title') : t('sp_assist_title');
         const subtitle = isArch ? t('sp_arch_sub') : t('sp_assist_sub');
-        const heroImg = isArch ? './assets/images/tech-pi-frontdrive.jpg' : './assets/images/life-pi-elbrus.jpg';
+        const heroImg = mediaUrl(isArch ? './assets/images/tech-pi-frontdrive.jpg' : './assets/images/tech-pi6-lidar.jpg');
 
         const specTableRows = {
           KR: [
@@ -4747,7 +4964,7 @@
                 <div class="relative bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
                   ${isAdmin ? `<div class="absolute top-3 right-3 z-10 flex gap-1.5"><button type="button" data-admin-edit="patents:${idx}" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-xs font-bold">${t('admin_edit')}</button><button type="button" data-admin-del="patents:${idx}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold">${t('admin_del')}</button></div>` : ''}
                   <div class="md:col-span-5 bg-slate-100 aspect-[4/3] md:aspect-auto">
-                    <img src="${l.img}" alt="${esc(pick(l.title))}" class="w-full h-full object-cover" />
+                    <img src="${mediaUrl(l.img)}" alt="${esc(pick(l.title))}" class="w-full h-full object-cover" />
                   </div>
                   <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
                     <div class="flex flex-wrap gap-2">
@@ -4855,10 +5072,14 @@
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-8 space-y-3">
-                  <div class="rounded-2xl overflow-hidden bg-black border border-slate-800 aspect-video">
-                    <video id="theater-player" controls muted playsinline preload="auto" poster="${currentVideo.poster}" class="w-full h-full object-cover">
+                  <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-800 aspect-video">
+                    <span id="theater-cap-badge" class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-slate-900/85 border border-white/15 text-[11px] font-bold text-sky-300 backdrop-blur-xs pointer-events-none"></span>
+                    <video id="theater-player" controls muted playsinline preload="auto" poster="${mediaUrl(currentVideo.poster)}" class="w-full h-full object-cover">
                       <source src="${currentVideo.src}" type="video/mp4" />
                     </video>
+                    <div id="theater-cap-overlay" class="pointer-events-none absolute inset-x-0 bottom-11 z-10 px-4 py-3 bg-gradient-to-t from-black/95 via-black/85 to-transparent text-center">
+                      <p class="cap-text text-xs sm:text-sm font-bold text-white drop-shadow"></p>
+                    </div>
                   </div>
                   <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800">
                     <h3 id="theater-title" class="text-lg font-extrabold">${pick(currentVideo.title)}</h3>
@@ -4868,8 +5089,8 @@
                 <div class="lg:col-span-4 bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-2.5 max-h-[440px] overflow-y-auto">
                   <p class="text-xs font-bold text-slate-400 uppercase px-1">${t('ref_playlist')} (${fVideos.length})</p>
                   ${fVideos.map((v, i) => `
-                    <button type="button" data-vid-idx="${i}" data-play-src="${v.src}" data-play-poster="${v.poster}" data-play-title="${pick(v.title)}" data-play-sub="${pick(v.sub)}" class="theater-item w-full text-left p-2.5 rounded-xl ${i === activeVideoIdx ? 'bg-blue-600/25 border border-blue-500' : 'bg-slate-800/70 hover:bg-slate-800 border border-transparent'} flex items-center gap-3 transition">
-                      <img src="${v.poster}" alt="${pick(v.title)}" class="w-20 h-14 rounded-lg object-cover shrink-0" />
+                    <button type="button" data-vid-idx="${i}" data-play-src="${v.src}" data-play-poster="${mediaUrl(v.poster)}" data-play-title="${pick(v.title)}" data-play-sub="${pick(v.sub)}" class="theater-item w-full text-left p-2.5 rounded-xl ${i === activeVideoIdx ? 'bg-blue-600/25 border border-blue-500' : 'bg-slate-800/70 hover:bg-slate-800 border border-transparent'} flex items-center gap-3 transition">
+                      <img src="${mediaUrl(v.poster)}" alt="${pick(v.title)}" class="w-20 h-14 rounded-lg object-cover shrink-0" />
                       <div class="min-w-0">
                         <p class="text-xs font-bold text-white line-clamp-2">${pick(v.title)}</p>
                         <p class="text-[11px] text-slate-400 truncate mt-0.5">${pick(v.sub)}</p>
@@ -4889,9 +5110,9 @@
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                 ${fPhotos.map((p) => `
-                  <button type="button" data-zoom-img="${p.img}" data-zoom-cap="${pick(p.title)}" class="zoom-card group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-500 shadow-xs text-left transition">
+                  <button type="button" data-zoom-img="${mediaUrl(p.img)}" data-zoom-cap="${pick(p.title)}" class="zoom-card group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-500 shadow-xs text-left transition">
                     <div class="aspect-[4/3] overflow-hidden bg-slate-100">
-                      <img src="${p.img}" alt="${pick(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                      <img src="${mediaUrl(p.img)}" alt="${pick(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                     </div>
                     <p class="p-3 text-xs font-bold text-slate-800 truncate">${pick(p.title)}</p>
                   </button>
@@ -4914,6 +5135,7 @@
             player.src = btn.getAttribute('data-play-src');
             player.poster = btn.getAttribute('data-play-poster');
             player.play().catch(() => { });
+            attachLocalizedVideoCaptions(player, document.getElementById('theater-cap-overlay'), document.getElementById('theater-cap-badge'));
             document.getElementById('theater-title').textContent = btn.getAttribute('data-play-title');
             document.getElementById('theater-sub').textContent = btn.getAttribute('data-play-sub');
             viewDetail.querySelectorAll('.theater-item').forEach((itemBtn, idx) => {
@@ -4922,6 +5144,11 @@
             });
           });
         });
+        attachLocalizedVideoCaptions(
+          document.getElementById('theater-player'),
+          document.getElementById('theater-cap-overlay'),
+          document.getElementById('theater-cap-badge')
+        );
         viewDetail.querySelectorAll('.zoom-card').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeLightboxImg = btn.getAttribute('data-zoom-img') || '';
@@ -5550,6 +5777,9 @@
           if (val) el.title = val;
         });
 
+        document.querySelectorAll('img[data-media-src]').forEach((imgEl) => {
+          imgEl.src = mediaUrl(imgEl.getAttribute('data-media-src'));
+        });
         updateHwPanel(activeHwLayer);
         renderJointFinder(activeJointTab);
         renderHistorySection();
